@@ -18,7 +18,7 @@ func main() {
 	gobblr.Use(gbl.RequestExtractionMiddleware())
 	gobblr.Use(luis.LUISMiddleware(louie))
 
-	gobblr.Use(func(c *gbl.Context) error {
+	gobblr.Use(func(c *gbl.Context) {
 
 		// The LUIS integration will set the "intent" flag equal
                 // to the name of the top scoring intent
@@ -32,8 +32,6 @@ func main() {
 
 		// If this looks weird, check out the page about the Console integration
 		c.R.(*gbl.BasicResponse).Text(fmt.Sprintf("The intent is: %s", intent))
-
-		return nil
 	})
 
 	ci := gbl.ConsoleIntegration{}
