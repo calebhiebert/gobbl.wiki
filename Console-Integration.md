@@ -6,7 +6,7 @@ func main() {
 	gobblr.Use(gbl.RequestExtractionMiddleware())
 
 	// Add a simple middleware that will send an echo response
-	gobblr.Use(func(c *gbl.Context) error {
+	gobblr.Use(func(c *gbl.Context) {
 
 		// When using the console integration, the context R (response) object
 		// we need to cast it so we can use it's functions
@@ -20,8 +20,6 @@ func main() {
 
 		// Add another line just for fun
 		basicResponse.Text("I am another line of text")
-
-		return nil
 	})
 
 	ci := gbl.ConsoleIntegration{}
