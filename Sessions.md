@@ -2,7 +2,6 @@ Gobbl comes with session middleware. Here is a code snippet showing how to use t
 
 ```go
 func main() {
-
 	gobblr := gbl.New()
 	gobblr.Use(gbl.RequestExtractionMiddleware())
 
@@ -14,7 +13,7 @@ func main() {
 	// The session middleware takes the session store as an argument
 	gobblr.Use(sess.Middleware(sessionStore))
 
-	gobblr.Use(func(c *gbl.Context) error {
+	gobblr.Use(func(c *gbl.Context) {
 
 		basicResponse := c.R.(*gbl.BasicResponse)
 
@@ -44,8 +43,6 @@ func main() {
 			fmt.Sprintf("Hello %s, you have sent: %d messages",
 				c.GetFlag("sess:name"),
 				c.GetFlag("sess:message-count")))
-
-		return nil
 	})
 
 	ci := gbl.ConsoleIntegration{}
