@@ -1,5 +1,3 @@
-# LUIS
-
 Here is a small code snippet showing you how to use the LUIS integration
 
 ```go
