@@ -31,7 +31,7 @@ func main() {
 	gobblr.Use(fb.MarkSeenMiddleware())
 
 	// Create a very simple echo middleware
-	gobblr.Use(func(c *gbl.Context) error {
+	gobblr.Use(func(c *gbl.Context) {
 
 		// CreateResponse is a helper that will create a new response object and add it to the context for you
 		// the facebook integration uses this object to respond to webhook requests
@@ -42,8 +42,6 @@ func main() {
 		r.Messages = append(r.Messages, fb.OutgoingMessage{
 			Text: fmt.Sprintf("Echo: %s", c.Request.Text),
 		})
-
-		return nil
 	})
 
 	// The facebook integration comes with it's own webhook server
@@ -71,7 +69,7 @@ func main() {
 	gobblr.Use(gbl.RequestExtractionMiddleware())
 	gobblr.Use(fb.MarkSeenMiddleware())
 
-	gobblr.Use(func(c *gbl.Context) error {
+	gobblr.Use(func(c *gbl.Context) {
 
 		r := fb.CreateResponse(c)
 
@@ -104,8 +102,6 @@ func main() {
 
 			// As well as custom text quick replies
 			fb.QuickReply{ContentType: "text", Title: "Example", Payload: "TESTING"})
-
-		return nil
 	})
 
 	mi.Listen(&http.Server{
