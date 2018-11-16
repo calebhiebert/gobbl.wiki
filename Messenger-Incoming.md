@@ -20,4 +20,4 @@ The integration will set some other flags during request extraction, but only du
 
 - `fb:location` - _Set when the user has sent coordinates (is of type `WHCoordinates`)_
 - `fb:attachmenturl` - _Set when the user sends an attachment. (is of type `string`)_
-- `fb:referral` - _Set when the event is a referral_
+- `fb:referral` - _Set when the event is a referral. (is of type `WHReferral`)_
