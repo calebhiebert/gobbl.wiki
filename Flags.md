@@ -7,12 +7,10 @@ Let's say we have a handler as follows, how do we set a flag?
 > Setting a flag that already exists will overwrite it's value
 
 ```go
-gobblr.Use(func(c *gbl.Context) error {
+gobblr.Use(func(c *gbl.Context) {
         // That's it!
         // This request will now have this flag until it's finished or removed
         c.Flag("example-flag", "example-data")
-
-	return nil
 })
 ```
 
@@ -23,12 +21,10 @@ Let's say we have a handler as follows, how do we clear a flag?
 > Setting a flag that already exists will overwrite it's value
 
 ```go
-gobblr.Use(func(c *gbl.Context) error {
+gobblr.Use(func(c *gbl.Context) {
         // That's it!
         // This request will no longer have the flag "example-flag"
         c.ClearFlag("example-flag")
-
-	return nil
 })
 ```
 
