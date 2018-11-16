@@ -60,7 +60,7 @@ Here is another snippet with some more advanced response usage
 ```go
 func main() {
 	gobblr := gbl.New()
-	mapi := fb.CreateMessengerAPI("EAAZAvvenM0E8BAICYuNobUdiSM7t50rDxsZC6jFZAebXS1NzI8pfFO1CHLFR7uCikPRpRPXZAEk9k3Y1OZAUCzaEYm6bv9njCbZC4X6ZB7228J4y2gGTxTh2SzAjhn94W79mHetG6VzVMJlIaYPkBU9Vwyk3Yrfjl4K9qfgcZCo63i00DVt7fLjV")
+	mapi := fb.CreateMessengerAPI("PAGE_ACCESS_TOKEN")
 
 	mi := fb.MessengerIntegration{
 		API:         mapi,
