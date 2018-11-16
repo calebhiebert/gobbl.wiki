@@ -54,3 +54,62 @@ func main() {
 	}, gobblr)
 }
 ```
+
+Here is another snippet with some more advanced response usage
+
+```go
+func main() {
+	gobblr := gbl.New()
+	mapi := fb.CreateMessengerAPI("EAAZAvvenM0E8BAICYuNobUdiSM7t50rDxsZC6jFZAebXS1NzI8pfFO1CHLFR7uCikPRpRPXZAEk9k3Y1OZAUCzaEYm6bv9njCbZC4X6ZB7228J4y2gGTxTh2SzAjhn94W79mHetG6VzVMJlIaYPkBU9Vwyk3Yrfjl4K9qfgcZCo63i00DVt7fLjV")
+
+	mi := fb.MessengerIntegration{
+		API:         mapi,
+		VerifyToken: "frogs",
+	}
+
+	gobblr.Use(gbl.UserExtractionMiddleware())
+	gobblr.Use(gbl.RequestExtractionMiddleware())
+	gobblr.Use(fb.MarkSeenMiddleware())
+
+	gobblr.Use(func(c *gbl.Context) error {
+
+		r := fb.CreateResponse(c)
+
+		// The response object has a Messages parameter, this contains an array of messages to send to the client
+		// To add a message, simply append it to the Messages slice
+		r.Messages = append(r.Messages, fb.OutgoingMessage{
+			Text: fmt.Sprintf("Echo: %s", c.Request.Text),
+		})
+
+		// In order to send another message, we must simple append another Message struct to the response object
+		r.Messages = append(r.Messages, fb.OutgoingMessage{
+			Text: "This is a second message",
+		})
+
+		// You can alter the "typing time", or how long the bot will appear to be typing
+		// with the property of the response object
+		// NOTE: the length of the MinTypingTime slice must be either 0, 1, or equal to the number of messages
+		r.MinTypingTime = []time.Duration{5 * time.Second}
+
+		// You can adjust the specific time it takes to type each message by adding more entries in the slice
+		// each entry in the slice corresponds to 1 message
+		r.MinTypingTime = []time.Duration{1 * time.Second, 20 * time.Millisecond}
+
+		// Finally, the response object also has a QuickReplies property
+		// this is a slice of QuickReply objects that will be added to the last message of the Messages slice
+		r.QuickReplies = append(r.QuickReplies,
+
+			// There are a number of quick reply helpers for common facebook quick reply types
+			fb.QuickReplyEmail, fb.QuickReplyLocation, fb.QuickReplyPhoneNumber,
+
+			// As well as custom text quick replies
+			fb.QuickReply{ContentType: "text", Title: "Example", Payload: "TESTING"})
+
+		return nil
+	})
+
+	mi.Listen(&http.Server{
+		Addr: ":8080",
+	}, gobblr)
+}
+```
