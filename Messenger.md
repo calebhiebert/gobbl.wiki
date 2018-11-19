@@ -37,73 +37,13 @@ func main() {
 		// the facebook integration uses this object to respond to webhook requests
 		r := fb.CreateResponse(c)
 
-		// The response object has a Messages parameter, this contains an array of messages to send to the client
-		// To add a message, simply append it to the Messages slice
-		r.Messages = append(r.Messages, fb.OutgoingMessage{
-			Text: fmt.Sprintf("Echo: %s", c.Request.Text),
-		})
+                // Using the response helpers, this is how you add a text response
+		r.Text(fmt.Sprintf("Echo: %s", c.Request.Text))
 	})
 
 	// The facebook integration comes with it's own webhook server
 	// This uses go's built in http library, to avoid adding dependencies, and to keep everything speedy
 	// Avoid setting the usual Handler parameter, because the integration overwrites it
-	mi.Listen(&http.Server{
-		Addr: ":8080",
-	}, gobblr)
-}
-```
-
-Here is another snippet with some more advanced response usage
-
-```go
-func main() {
-	gobblr := gbl.New()
-	mapi := fb.CreateMessengerAPI("PAGE_ACCESS_TOKEN")
-
-	mi := fb.MessengerIntegration{
-		API:         mapi,
-		VerifyToken: "frogs",
-	}
-
-	gobblr.Use(gbl.UserExtractionMiddleware())
-	gobblr.Use(gbl.RequestExtractionMiddleware())
-	gobblr.Use(fb.MarkSeenMiddleware())
-
-	gobblr.Use(func(c *gbl.Context) {
-
-		r := fb.CreateResponse(c)
-
-		// The response object has a Messages parameter, this contains an array of messages to send to the client
-		// To add a message, simply append it to the Messages slice
-		r.Messages = append(r.Messages, fb.OutgoingMessage{
-			Text: fmt.Sprintf("Echo: %s", c.Request.Text),
-		})
-
-		// In order to send another message, we must simple append another Message struct to the response object
-		r.Messages = append(r.Messages, fb.OutgoingMessage{
-			Text: "This is a second message",
-		})
-
-		// You can alter the "typing time", or how long the bot will appear to be typing
-		// with the property of the response object
-		// NOTE: the length of the MinTypingTime slice must be either 0, 1, or equal to the number of messages
-		r.MinTypingTime = []time.Duration{5 * time.Second}
-
-		// You can adjust the specific time it takes to type each message by adding more entries in the slice
-		// each entry in the slice corresponds to 1 message
-		r.MinTypingTime = []time.Duration{1 * time.Second, 20 * time.Millisecond}
-
-		// Finally, the response object also has a QuickReplies property
-		// this is a slice of QuickReply objects that will be added to the last message of the Messages slice
-		r.QuickReplies = append(r.QuickReplies,
-
-			// There are a number of quick reply helpers for common facebook quick reply types
-			fb.QuickReplyEmail, fb.QuickReplyLocation, fb.QuickReplyPhoneNumber,
-
-			// As well as custom text quick replies
-			fb.QuickReply{ContentType: "text", Title: "Example", Payload: "TESTING"})
-	})
-
 	mi.Listen(&http.Server{
 		Addr: ":8080",
 	}, gobblr)
