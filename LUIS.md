@@ -16,7 +16,7 @@ func main() {
 
 	gobblr.Use(gbl.UserExtractionMiddleware())
 	gobblr.Use(gbl.RequestExtractionMiddleware())
-	gobblr.Use(luis.LUISMiddleware(louie))
+	gobblr.Use(luis.Middleware(louie))
 
 	gobblr.Use(func(c *gbl.Context) {
 
@@ -26,7 +26,7 @@ func main() {
 
 		// The LUIS integration will also store the entire
                 // result in the "luis" flag
-		luisResult := c.GetFlag("luis").(*luis.LUISResponse)
+		luisResult := c.GetFlag("luis").(*luis.Response)
 
 		fmt.Printf("LUIS\n%+v\n", luisResult)
 
